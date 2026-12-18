@@ -1,0 +1,84 @@
+site_name: OpenJBOD Docs
+site_description: Documentation for the OpenJBOD RP2040 controller board and its management software, Tank.
+site_url: https://openjbod.github.io/docs/
+repo_url: https://github.com/OpenJBOD/docs
+repo_name: OpenJBOD/docs
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+    - content.action.edit
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+  - swagger-ui-tag:
+      # The spec describes a device on your own network, so there is nothing
+      # for the page to send requests to.
+      supportedSubmitMethods: []
+      docExpansion: list
+
+strict: true
+
+nav:
+  - Home: index.md
+  - User Guide:
+      - user-guide/index.md
+      - The board:
+          - Board overview: user-guide/board/overview.md
+          - Headers and connectors: user-guide/board/headers.md
+          - Powering the board: user-guide/board/power.md
+          - Flashing firmware: user-guide/board/flashing.md
+          - Reflashing with BOOTSEL: user-guide/board/reflashing.md
+      - Tank:
+          - First connection: user-guide/tank/first-connection.md
+          - Network settings: user-guide/tank/network.md
+          - Power options: user-guide/tank/power.md
+          - Environment and fans: user-guide/tank/environment.md
+          - Console: user-guide/tank/console.md
+          - Users and API tokens: user-guide/tank/users-and-tokens.md
+          - Firmware and reset: user-guide/tank/firmware-and-reset.md
+  - API Reference: api/index.md
+
+validation:
+  anchors: warn
+  omitted_files: warn
+  unrecognized_links: warn
